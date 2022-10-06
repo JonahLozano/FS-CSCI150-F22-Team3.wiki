@@ -216,17 +216,94 @@ Dependencies: FR2
 
 #### 3.1.6 Functional Requirement 11
 ID: FR11  
-Title: Delete Profile  
-Description: Let the user delete their profile and control their presence if desired.  
-Rationale: To allow the user to delete their account if they want.  
-Dependencies: FR2  
-
-#### 3.1.6 Functional Requirement 12
-ID: FR12  
 Title: View Profile  
 Description: Let the user view their profile to know what it looks like within FantasyStock.  
 Rationale: To allow the user to view their profile.  
 Dependencies: FR2  
+
+#### 3.1.2 Functional Requirement 12
+ID: FR12  
+Title: User Logout  
+Description: Let the user logout of their profile.  
+Rationale: To allow the user to logout.  
+Dependencies: FR1  
+
+#### 3.1.2 Functional Requirement 13
+ID: FR13  
+Title: View Store  
+Description: Let users view icons for sell on the store.  
+Rationale: To allow users to view all the icons available for purchase.  
+Dependencies: FR1  
+
+#### 3.1.2 Functional Requirement 14
+ID: FR14  
+Title: Accept Friend Request  
+Description: Let users pick who adds them as a friend.  
+Rationale: To allow users to accept friend requests from others.  
+Dependencies: FR1  
+
+#### 3.1.2 Functional Requirement 15
+ID: FR15  
+Title: Decline Friend Request  
+Description: Let users pick who doesn't add them as a friend.  
+Rationale: To allow users to decline friend requests from others.  
+Dependencies: FR1  
+
+#### 3.1.2 Functional Requirement 16
+ID: FR16  
+Title: Direct Message  
+Description: Let users message friends.  
+Rationale: To allow users to communicate with friends.  
+Dependencies: FR1  
+
+#### 3.1.2 Functional Requirement 17
+ID: FR17  
+Title: View Message  
+Description: Let users view all direct messages from one place.  
+Rationale: To allow users view all their communications with friends.  
+Dependencies: FR1  
+
+#### 3.1.2 Functional Requirement 18
+ID: FR18  
+Title: Post Comment  
+Description: Let users post comments on leagues.  
+Rationale: To allow users to post comments on leagues.  
+Dependencies: FR1, FR3  
+
+#### 3.1.2 Functional Requirement 19
+ID: FR19  
+Title: Edit Comment  
+Description: Let users edit their own comments.  
+Rationale: To allow the user to make changes to their comment if they made a mistake.  
+Dependencies:  
+
+#### 3.1.2 Functional Requirement 20
+ID: FR20  
+Title: Reply Comment  
+Description: Let users reply to others comments.  
+Rationale: To allow the user to have a conversation with others.  
+Dependencies: FR1, FR3  
+
+#### 3.1.2 Functional Requirement 21
+ID: FR21  
+Title: Delete Comment  
+Description: Let users delete their comment.  
+Rationale: To allow users to delete a record of something they said.  
+Dependencies: FR1, FR3  
+
+#### 3.1.2 Functional Requirement 22
+ID: FR21  
+Title: View Comments  
+Description: Lets the users view all the comments on a league.  
+Rationale: To allow users to view all comments.  
+Dependencies: FR1, FR3  
+
+#### 3.1.2 Functional Requirement 23
+ID: FR23  
+Title: Buy from Store  
+Description: Lets the users buy icons from the store.  
+Rationale: To allow the user to purchase icons.  
+Dependencies: FR13  
 
 ### 3.2 Tools and Languages
 - Frontend
@@ -257,5 +334,5 @@ Dependencies: FR2
 
 ## 4. Diagrams
 ### 4.1 Use Case Diagram
-![Diagram](https://i.imgur.com/tXFdNBi.png)
+![Diagram](https://i.imgur.com/Bz3qpp2.png)
 ### 4.2 Wireframe
