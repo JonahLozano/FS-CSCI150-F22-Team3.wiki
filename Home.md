@@ -257,5 +257,5 @@ Dependencies: FR2
 
 ## 4. Diagrams
 ### 4.1 Use Case Diagram
-![Diagram](https://i.imgur.com/RQnzuaU.png)
+![Diagram](https://i.imgur.com/tXFdNBi.png)
 ### 4.2 Wireframe
