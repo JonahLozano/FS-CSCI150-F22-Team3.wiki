@@ -305,6 +305,13 @@ Description: Lets the users buy icons from the store.
 Rationale: To allow the user to purchase icons.  
 Dependencies: FR13  
 
+#### 3.1.2 Functional Requirement 24
+ID: FR24  
+Title: Dark Mode  
+Description: Lets the users toggle dark mode.  
+Rationale: To allow the user to have the option between dark mode and light mode.  
+Dependencies: FR1  
+
 ### 3.2 Tools and Languages
 - Frontend
   - HTML5
@@ -334,5 +341,5 @@ Dependencies: FR13
 
 ## 4. Diagrams
 ### 4.1 Use Case Diagram
-![Diagram](https://i.imgur.com/Bz3qpp2.png)
+![Diagram](https://i.imgur.com/jSG4IIS.png)
 ### 4.2 Wireframe
