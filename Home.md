@@ -341,5 +341,5 @@ Dependencies: FR1
 
 ## 4. Diagrams
 ### 4.1 Use Case Diagram
-![Diagram](https://i.imgur.com/rPxPV2m.png)
+![Diagram](https://i.imgur.com/ytNejsU.png)
 ### 4.2 Wireframe
