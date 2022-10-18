@@ -1,347 +1,126 @@
 # FantasyStock - CSCI 150 FALL 2022 Project
 ##### Table of Contents  
 [Introduction](#introduction)  
-[Description](#description)  
-[Requirements](#requirements)  
-[Diagrams](#diagrams)    
+[Overall Description](#overall-description)  
+[External Interface Requirements](#external-interface-requirements)  
+[System Features](#system-features)  
+[Other Nonfunctional Requirements](#other-nonfunctional-requirements)  
+[Other Requirements](#other-requirements)  
 
-## 1. Introduction
-
+## Introduction
 ### 1.1 Purpose
 FantasyStock is a web-based game that allows users to create groups where they can compete against each other by picking stocks in the stock market and seeing which collection of stocks grows the most within a defined amount of time. We call these groups leagues, and in addition to creating them, we will also be joining existing leagues. We'll also allow communication within each league, the ability to add people, and customization of your profile.
 
-### 1.2 Scope
+### 1.2 Document Conventions
+Every requirement statement is to have its own priority.
+
+### 1.3 Intended Audience and Reading Suggestions
+Describe the different types of reader that the document is intended for, such as developers, project managers, marketing staff, users, testers, and documentation writers. Describe what the rest of this SRS contains and how it is organized. Suggest a sequence for reading the document, beginning with the overview sections and proceeding through the sections that are most pertinent to each reader type.
+This document is intended for developers, project managers, and testers. The rest of this SRS will contain information relevant to this product. Most pertinent sections for developers will have to read the sections 1, 2.1, 2.2, 2.4, 2.5, 2.7, 3, 4, 5. Most pertinent sections for project managers will have to read the entire document. Most pertinent sections for testers will have to read 1, 2.2, 2.3, 4, 5. 
+
+### 1.4 Product Scope
 FantasyStock is an application for anyone interested in the stock market; these people can range from people who have never heard the term stock market to professionals who deal with it for a living. We provide the ability for the unsure to test hypothetical situations in a gamified manner. Users will be able to create an account, create or join a league, and be able to communicate with others within leagues.
 
-### 1.3 Overview
-This wiki is intended to cover the critical aspects of this project's scope. Sections are broken down to explain the design, functionality, and software development tools used to build FantasyStock. This wiki is intended for developers to understand the reasoning behind how features are prioritized and broken down.
+### 1.5 References
+See section appendix A, B, C for references.
 
-## 2. Description
-### 2.1 Components
-There are five main components to FantasyStock: the client, server, database, and the stock & news API.
+## Overall Description
+### 2.1 Product Perspective
+This product is a new, self-contained product. 
 
-#### 2.1.1 The Client
-The client, or front end, will utilize HTML5, CSS3, JavaScript, and React.js to present a pleasant and interactive experience for the user.
+### 2.2 Product Functions
+The major functions for the product are logging in, logging out, creating leauges, joining leagues, finding leagues, commenting on leauges, adding friends, deleting friends, messaging friends, and buying items. 
 
-#### 2.1.2 The Server
-The server is the in-between for the front end and the database. The MongoDB database is connected to the server and will provide information to the server, which will then push to the client. Express and mongoose will assist in the development of backend operations. The whole backend will be done in Node.js.
+### 2.3 User Classes and Characteristics
+The main two user classes will be people with low experience in the stock market and people with high experience in the stock market. The requirements for both of these classes will be the same, because the purpose of FantasyStock is to provide an easy-to-use, gameified version of the stock market.
 
-#### 2.1.3 The Database
-The database will be MongoDB, and information will be requested from the database by node.js functions to request user data, league data, and comment data.
+### 2.4 Operating Environment
+For the server, we will likely be deploying on a free low resource server running some flavour of linux likely ubuntu or on the cloud. For the client, we will likely be targeting any computer that is capable of running a modern web-browser, such as chrome. This will exclude ultra small devices such as smart watches.
 
-#### 2.1.4 The Stock API
-FantasyStock will use the stock API to get up-to-date, within a day, information on the stock market. The API will return JSON data that must be parsed and formatted on the front end. An example of an API call will result in the following JSON:
-```{
-    "Meta Data": {
-        "1. Information": "Intraday (5min) open, high, low, close prices and volume",
-        "2. Symbol": "IBM",
-        "3. Last Refreshed": "2022-10-05 20:00:00",
-        "4. Interval": "5min",
-        "5. Output Size": "Compact",
-        "6. Time Zone": "US/Eastern"
-    },
-    "Time Series (5min)": {
-        "2022-10-05 20:00:00": {
-            "1. open": "125.9300",
-            "2. high": "125.9300",
-            "3. low": "125.9300",
-            "4. close": "125.9300",
-            "5. volume": "204"
-        },
-        "2022-10-05 19:55:00": {
-            "1. open": "125.9300",
-            "2. high": "125.9300",
-            "3. low": "125.9300",
-            "4. close": "125.9300",
-            "5. volume": "200"
-        },
-        "2022-10-05 18:40:00": {
-            "1. open": "125.9300",
-            "2. high": "125.9300",
-            "3. low": "125.9300",
-            "4. close": "125.9300",
-            "5. volume": "145"
-        },
-        "2022-10-05 17:10:00": {
-            "1. open": "125.7400",
-            "2. high": "125.7400",
-            "3. low": "125.7400",
-            "4. close": "125.7400",
-            "5. volume": "101"
-        },
-        "2022-10-05 17:00:00": {
-            "1. open": "125.7400",
-            "2. high": "125.7400",
-            "3. low": "125.7400",
-            "4. close": "125.7400",
-            "5. volume": "459"
-        }
-    }
-}
-```
+### 2.5 Design and Implementation Constraints
+This project will be created using Mongodb, Express, React, and Node. Additionally, this product will have to run on very few resources.
 
-#### 2.1.5 The News API
-FantasyStock will use the news API to get up-to-date, within a day, information on business-related news. The API will return JSON data that must be pared and formatted on the front end. An example of an API call will result in the following JSON:
-```{
-"status": "ok",
-"totalResults": 69,
--"articles": [
--{
--"source": {
-"id": "the-wall-street-journal",
-"name": "The Wall Street Journal"
-},
-"author": "Cara Lombardo and Alexa Corse",
-"title": "Elon Musk and Twitter at Odds Over Terms of Agreement to Close Deal - The Wall Street Journal",
-"description": "The billionaire and the social-media platform are hashing out conditions tied to financing and dropping litigation over the stalled takeover.",
-"url": ["https://www.wsj.com/articles/elon-musk-and-twitter-discussed-price-cut-to-44-billion-takeover-in-recent-weeks-11665017788"](https://www.wsj.com/articles/elon-musk-and-twitter-discussed-price-cut-to-44-billion-takeover-in-recent-weeks-11665017788),
-"urlToImage": ["https://images.wsj.net/im-638143/social"](https://images.wsj.net/im-638143/social),
-"publishedAt": "2022-10-06T02:30:00Z",
-"content": "Representatives of Elon Musk and Twitter Inc. are still grappling with terms of an agreement that would enable the \r\npurchase of the social-media company to proceed, continuing a monthslong drama sur… [+480 chars]"
-},
--{
--"source": {
-"id": null,
-"name": "CNBC"
-},
-"author": "Carmen Reinicke",
-"title": "Stock futures tick up slightly on Wednesday after two-day market rally ends - CNBC",
-"description": "Here's how stock futures are trading after Wednesday's market slip.",
-"url": ["https://www.cnbc.com/2022/10/05/stock-futures-are-flat-on-wednesday-after-two-day-market-rally-ends.html"](https://www.cnbc.com/2022/10/05/stock-futures-are-flat-on-wednesday-after-two-day-market-rally-ends.html),
-"urlToImage": ["https://image.cnbcfm.com/api/v1/image/107128598-gettyimages-1428716933-dscf7684_3e023f53-0424-4f88-8600-9825d974a1fb.jpeg?v=1665007289&w=1920&h=1080"](https://image.cnbcfm.com/api/v1/image/107128598-gettyimages-1428716933-dscf7684_3e023f53-0424-4f88-8600-9825d974a1fb.jpeg?v=1665007289&w=1920&h=1080),
-"publishedAt": "2022-10-06T01:57:00Z",
-"content": "U.S. stock futures were slightly higher Wednesday evening after falling in the regular trading session and breaking a massive two-day rally.\r\nDow Jones Industrial Average futures rose by 37 points, o… [+1558 chars]"
-},
--{
--"source": {
-"id": null,
-"name": "KCCI Des Moines"
-},
-"author": "Todd Magel",
-"title": "Patients and loved ones express concern as MercyOne deals with IT outage - KCCI Des Moines",
-"description": "On Wednesday, patients and their families at MercyOne Medical Center in West Des Moines say they are watching their caregivers keeping paper records.",
-"url": ["https://www.kcci.com/article/des-moines-iowa-mercyone-patients-share-concerns-amid-hospital-it-issues/41536968"](https://www.kcci.com/article/des-moines-iowa-mercyone-patients-share-concerns-amid-hospital-it-issues/41536968),
-"urlToImage": ["https://kubrick.htvapps.com/vidthumb/794ef63f-78c5-4132-858c-7f328b022be7/794ef63f-78c5-4132-858c-7f328b022be7_image.jpg?crop=0.781xw:0.780xh;0,0&resize=1200:*"](https://kubrick.htvapps.com/vidthumb/794ef63f-78c5-4132-858c-7f328b022be7/794ef63f-78c5-4132-858c-7f328b022be7_image.jpg?crop=0.781xw:0.780xh;0,0&resize=1200:*),
-"publishedAt": "2022-10-06T01:53:00Z",
-"content": "DES MOINES, Iowa —Parts of MercyOne's computer system are currently offline.\r\nOn Monday, MercyOne sent a statement to KCCI, regarding an \"IT security incident,\" that caused them to take some of their… [+2524 chars]"
-},
--{
--"source": {
-"id": null,
-"name": "Investor's Business Daily"
-},
-"author": "Investor's Business Daily",
-"title": "Dow Jones Futures Rise: Market Rally At Pivotal Point; Tesla, Enphase Fall | Investor's Business Daily - Investor's Business Daily",
-"description": "Tesla fell as Musk's Twitter saga isn't over. Several stocks flashed buy signals.",
-"url": ["https://www.investors.com/market-trend/stock-market-today/dow-jones-shows-resilience-market-rally-at-pivotal-point-tesla-enphase-fall/"](https://www.investors.com/market-trend/stock-market-today/dow-jones-shows-resilience-market-rally-at-pivotal-point-tesla-enphase-fall/),
-"urlToImage": ["https://www.investors.com/wp-content/uploads/2018/05/Stock-bullBearFrankfurt-01-adobe.jpg"](https://www.investors.com/wp-content/uploads/2018/05/Stock-bullBearFrankfurt-01-adobe.jpg),
-"publishedAt": "2022-10-06T01:37:00Z",
-"content": "Dow Jones futures rose modestly overnight, along with S&amp;P 500 futures and Nasdaq futures. The stock market rally attempt showed resilience Wednesday. The major indexes fell sharply Wednesday morn… [+8797 chars]"
-}
-]
-}
-```
+### 2.6 User Documentation
+No user documentation is planned with this product.
 
-## 3. Requirements
-### 3.1 Functional Requirements
-#### 3.1.1 Functional Requirement 1
-ID: FR1  
-Title: User Registration  
-Description: If a user intends to use FantasyStock, they must register with us, and this will be done using their google account.  
-Rationale: So the user will have an account to participate with throughout the application.  
-Dependencies: None  
+### 2.7 Assumptions and Dependencies
+Assumptions and dependencies for the frontend on this project are axios, react, react-dom, react-redux, react-router-dom, react-scripts, and web-vitals. Assumptions and dependencies for the backend on this project are body-parser, connect-mongo, dotenv, express, express-session, mongoose, mongoose-findorcreate, node-schedule, passport, passport-google-oauth20, and request.
 
-#### 3.1.2 Functional Requirement 2
-ID: FR2  
-Title: User Login  
-Description: If a user has registered, the user should be able to log in. The user can do this through the google account they registered with when they made their account.  
-Rationale: So the user has an account they can use.  
-Dependencies: FR1  
+## External Interface Requirements
+### 3.1 User Interfaces
+The software components for which a user interface is needed will start with a way to navigate through all the components. Next will be a way to create leagues, search for leagues,  view leagues, and  join leagues. After this we will need a way to create users, sign in, sign out, edit profile, add friend, delete friend, view friend, and message friend.
 
-#### 3.1.3 Functional Requirement 3
-ID: FR3  
-Title: Create League  
-Description: Let users create leagues so that they can participate in games.  
-Rationale: So users can participate in the main functionality we provide.  
-Dependencies: None  
 
-#### 3.1.4 Functional Requirement 4
-ID: FR4  
-Title: Join League  
-Description: Let users join leagues so that they can participate in a game.  
-Rationale: So users can participate in the main functionality we provide.  
-Dependencies: FR3  
+### 3.2 Hardware Interfaces
+This product is designed to be used on modern computers and mobile devices capable of running a modern web browser, such as google chrome. This does not include ultra small devices such as smart watches.
 
-#### 3.1.5 Functional Requirement 5
-ID: FR5  
-Title: Add Friend  
-Description: Let the users add friends they know from real life or have met in a league.  
-Rationale: To allow users to see what leagues their friends are in without looking through every league.  
-Dependencies: FR2  
+### 3.3 Software Interfaces
+ Identify the data items or messages coming into the system and going out and describe the purpose of each. Describe the services needed and the nature of communications. Refer to documents that describe detailed application programming interface protocols. Identify data that will be shared across software components. If the data sharing mechanism must be implemented in a specific way (for example, use of a global data area in a multitasking operating system), specify this as an implementation constraint.
 
-#### 3.1.6 Functional Requirement 6
-ID: FR6  
-Title: Remove Friend  
-Description: Let the user destroy friendships with people they know from real life or have met in a league.  
-Rationale: To allow the user one more way to remove someone from their life.  
-Dependencies: FR5  
+Software interfaces for react on this project are axios, react, react-dom, react-redux, react-router-dom, react-scripts, and web-vitals. Software interfaces for node on this project are body-parser, connect-mongo, dotenv, express, express-session, mongoose, mongoose-findorcreate, node-schedule, passport, passport-google-oauth20, and request. Software interfaces for mongodb  would be mongoose. Software interfaces for the stock API would be through alpha vantage.
 
-#### 3.1.6 Functional Requirement 7
-ID: FR7  
-Title: View Friends  
-Description: Let the user view everyone on their friend list.  
-Rationale: To allow the user to catalog everyone they have added.  
-Dependencies: FR5  
+### 3.4 Communications Interfaces
+Communication functions associated with this product would be through a google account and Gmail most likely though a browser. The communication standards will be HTTP and WebSocket.  
 
-#### 3.1.6 Functional Requirement 8
-ID: FR8  
-Title: View Registered Leagues  
-Description: Let the user view all the leagues they currently participate in within FantasyStock.  
-Rationale: To allow the user to catalog every league they are in within FantasyStock.  
-Dependencies: FR3  
+## System Features
+| Title | Description | Priority | Stimulus| Functional Requirements | ID |
+| - | - | :---: | :---: | :---: | :---: |  
+| User Registration | If a user intends to use FantasyStock, they must register with us, and this will be done using their google account. | High | 1. User clicks the register/sign-in button | N/A | FR1|
+| User Login | If a user has registered, the user should be able to log in. | High | 1. User clicks the register/sign-in button | FR1 | FR2 |
+| User Logout | Let the user safely logout of their profile. | High | 1. User logs in<br> 2. User clicks the sign-out button | FR1 | FR3 |
+| Create League | Let users create leagues so that they can participate in games. | High | 1. User logs in<br> 2. User clicks create league button | FR1 | FR4 |
+| View League | Let users view a league so that they can view a game. | High | 1. User logs in<br> 2. User views a league | - FR1 <br> - FR4 | FR5 |
+| Join League | Let users join leagues so that they can participate in a game. | High | 1. User logs in<br> 2. User views a league<br> 3. User clicks join league button | - FR1 <br> - FR4 <br> - FR5 | FR6 |
+| View Registered Leagues | Let users view a league so that they can view a game. | Medium | 1. User logs in<br> 2. User views registered league | - FR1 <br> - FR4 | FR7 |
+| Search Active Leagues | Let users search for an active league so they can view. | Low | 1. User logs in<br> 2. User searches leagues | - FR1 <br> - FR4 | FR8 |
+| Post Comment on League | Let users comment on a league so they can communicate. | Low | 1. User logs in<br> 2. User Views a league <br> 3. Posts comment on league | - FR1 <br> - FR4 | FR9 |
+| Edit Comment on League | Let users edit a comment on a league. | Low | 1. User logs in<br> 2. User Views a league <br> 3. Posts comment on league <br> 4. Edit comment on league | - FR1 <br> - FR4 <br> - FR9 | FR10 |
+| Delete Comment on League | Let users delete a comment on a league. | Low | 1. User logs in<br> 2. User Views a league <br> 3. Posts comment on league <br> 4. Delete comment on league | - FR1 <br> - FR4 <br> - FR9 | FR11 |
+| Reply to Comment on League | Let users reply to a comment on a league. | Low | 1. User logs in <br> 2. User Views a league <br> 3. Posts comment on league <br> 4. Reply to a comment on league | - FR1 <br> - FR4 <br> - FR9 | FR12 |
+| View Profile | Let users view their profile. | Medium | 1. User logs in <br> 2. User Views their profile | - FR1 | FR13 |
+| Edit Profile | Let users edit their profile. | Low | 1. User logs in <br> 2. User Views their profile <br> 3. User Edits their profile | - FR1 <br> - FR13 | FR14 |
+| View Other People's Profile | Let users view other people's profile. | Low | 1. User logs in <br> 2. User views other person's profile | - FR1 | FR15 |
+| Manage Friends  | Let users view, message, and delete any friend. Allow users to add friend by ID. Allows users to accept or decline friend requests. | Medium | 1. User logs in <br> 2. User clicks manage friends | - FR1 <br> - FR20 <br> - FR22 | FR16 |
+| Send Friend Request | Let users send friend request to other people. | Low | 1. User logs in <br> 2. User views other person's profile <br> 3. User clicks add friend button <br> (Alt) 2. User clicks manage friends <br> (Alt) 3. User adds friend with friend ID | - FR1 <br> - FR15 <br> - FR16 | FR17 |
+| Accept Friend Request | Let users accept friend request. | Low | 1. User logs in <br> 2. User clicks manage friends <br> 3. User clicks accept a friend request | - FR1 <br> - FR16 <br> - FR17 | FR18 |
+| Decline Friend Request | Let users decline a friend request. | Low | 1. User logs in <br> 2. User clicks manage friends <br> 3. User clicks decline friend request | - FR1 <br> - FR16 <br> - FR17 | FR19 |
+| Add Friend | Let users add friend by ID. | Low | 1. User logs in <br> 2. User clicks manage friends <br> 3. User clicks add friend by ID | - FR1 <br> - FR16 | FR20 |
+| Delete Friend | Let users delete a friend. | Low | 1. User logs in <br> 2. User clicks manage friends <br> 3. User clicks delete friend | - FR1 <br> - FR16 | FR21 |
+| Message Friend | Let users message a friend. | Low | 1. User logs in <br> 2. User clicks manage friends <br> 3. User clicks message friend <br> (Alt) 2. User clicks manage messages <br> (Alt) 3. User clicks message friend | - FR1 <br> - FR16 <br> - FR25 | FR22 |
+| View Store | Let users view the store. | Low | 1. User logs in <br> 2. User clicks store | - FR1 | FR23 |
+| Purchase From Store | Let users purchase from store. | Low | 1. User logs in <br> 2. User clicks store <br> 3. User clicks purchase item | - FR1 <br> - FR23 | FR24 |
+| Manage Messages | Let users view all messages. | Low | 1. User logs in <br> 2. User clicks manage messages | - FR1 <br> - FR22 | FR25 |
+| Toggle Dark Mode | Let users toggle dark mode. | Low | 1. User logs in | - FR1  | FR26 |
 
-#### 3.1.6 Functional Requirement 9
-ID: FR9  
-Title: Search Active Leagues  
-Description: Let the user search for new leagues.  
-Rationale: To allow the user to catalog every league, they can join.  
-Dependencies: FR3  
 
-#### 3.1.6 Functional Requirement 10
-ID: FR10  
-Title: Edit Profile  
-Description: Let the user edit their profile by changing their username and bio.  
-Rationale: To allow the user to change their username and bio.  
-Dependencies: FR2  
+## Other Nonfunctional Requirements
+### 5.1 Performance Requirements
+The product should be able to perform on most devices capable of running a modern browser, so this product on the client side would need to perform as quickly as possible.
 
-#### 3.1.6 Functional Requirement 11
-ID: FR11  
-Title: View Profile  
-Description: Let the user view their profile to know what it looks like within FantasyStock.  
-Rationale: To allow the user to view their profile.  
-Dependencies: FR2  
+### 5.2 Safety Requirements
+No safety requirements are needed for this product.
 
-#### 3.1.2 Functional Requirement 12
-ID: FR12  
-Title: User Logout  
-Description: Let the user logout of their profile.  
-Rationale: To allow the user to logout.  
-Dependencies: FR1  
+### 5.3 Security Requirements
+Due to the limited information this product uses, there should not be any privacy requirements. Due to the limited information this product uses, the security for this product will be minimal. The user identity authentication requirement will come OAuth20.
 
-#### 3.1.2 Functional Requirement 13
-ID: FR13  
-Title: View Store  
-Description: Let users view icons for sell on the store.  
-Rationale: To allow users to view all the icons available for purchase.  
-Dependencies: FR1  
+### 5.4 Software Quality Attributes
+Quality characteristic for this product include reliability, robustness, testability, and usability. Ideally this product will be reliable and robust when it comes to usability. Additionally, this product should be highly testable to ensure reliability and robustness.
 
-#### 3.1.2 Functional Requirement 14
-ID: FR14  
-Title: Accept Friend Request  
-Description: Let users pick who adds them as a friend.  
-Rationale: To allow users to accept friend requests from others.  
-Dependencies: FR1  
+### 5.5 Business Rules
+Any roles may perform any functions.
 
-#### 3.1.2 Functional Requirement 15
-ID: FR15  
-Title: Decline Friend Request  
-Description: Let users pick who doesn't add them as a friend.  
-Rationale: To allow users to decline friend requests from others.  
-Dependencies: FR1  
 
-#### 3.1.2 Functional Requirement 16
-ID: FR16  
-Title: Direct Message  
-Description: Let users message friends.  
-Rationale: To allow users to communicate with friends.  
-Dependencies: FR1  
+## Other Requirements
+### Appendix A: Glossary
+No glossary terms.
 
-#### 3.1.2 Functional Requirement 17
-ID: FR17  
-Title: View Message  
-Description: Let users view all direct messages from one place.  
-Rationale: To allow users view all their communications with friends.  
-Dependencies: FR1  
-
-#### 3.1.2 Functional Requirement 18
-ID: FR18  
-Title: Post Comment  
-Description: Let users post comments on leagues.  
-Rationale: To allow users to post comments on leagues.  
-Dependencies: FR1, FR3  
-
-#### 3.1.2 Functional Requirement 19
-ID: FR19  
-Title: Edit Comment  
-Description: Let users edit their own comments.  
-Rationale: To allow the user to make changes to their comment if they made a mistake.  
-Dependencies:  
-
-#### 3.1.2 Functional Requirement 20
-ID: FR20  
-Title: Reply Comment  
-Description: Let users reply to others comments.  
-Rationale: To allow the user to have a conversation with others.  
-Dependencies: FR1, FR3  
-
-#### 3.1.2 Functional Requirement 21
-ID: FR21  
-Title: Delete Comment  
-Description: Let users delete their comment.  
-Rationale: To allow users to delete a record of something they said.  
-Dependencies: FR1, FR3  
-
-#### 3.1.2 Functional Requirement 22
-ID: FR21  
-Title: View Comments  
-Description: Lets the users view all the comments on a league.  
-Rationale: To allow users to view all comments.  
-Dependencies: FR1, FR3  
-
-#### 3.1.2 Functional Requirement 23
-ID: FR23  
-Title: Buy from Store  
-Description: Lets the users buy icons from the store.  
-Rationale: To allow the user to purchase icons.  
-Dependencies: FR13  
-
-#### 3.1.2 Functional Requirement 24
-ID: FR24  
-Title: Dark Mode  
-Description: Lets the users toggle dark mode.  
-Rationale: To allow the user to have the option between dark mode and light mode.  
-Dependencies: FR1  
-
-### 3.2 Tools and Languages
-- Frontend
-  - HTML5
-  - CSS3
-  - React.js
-    - axios
-    - react
-    - react-dom
-    - react-redux
-    - react-router-dom
-    - react-scripts
-    - web-vitals
-- Backend
-  - Node.js
-    - body-parser
-    - connect-mongo
-    - dotenv
-    - express
-    - express-session
-    - mongoose
-    - mongoose-findorcreate
-    - node-schedule
-    - passport
-    - passport-google-oauth20
-    - request
-  - MongoDB
-
-## 4. Diagrams
-### 4.1 Use Case Diagram
+### Appendix B: Analysis Models
+#### Use Case Diagram
 ![Diagram](https://i.imgur.com/YPfMYi0.png)
-### 4.2 Wireframe
-### 4.3 Site Map
+#### 4.2 Wireframe
+
+#### 4.3 Site Map
 ![Diagram](https://i.imgur.com/noJN7fa.png)
+
+### Appendix C: To Be Determined List
+TBD
